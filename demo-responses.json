@@ -1,0 +1,65 @@
+[
+  {
+    "original": "  иван иванов ,+7 (999) 123-45-67,IVAN@Mail.ru,webinar",
+    "lead": {
+      "fullName": "Иван Иванов",
+      "phone": "+79991234567",
+      "email": "ivan@mail.ru",
+      "source": "webinar"
+    }
+  },
+  {
+    "original": "АННА,89991112233,anna@gmail.com,site_form",
+    "lead": {
+      "fullName": "Анна",
+      "phone": "+79991112233",
+      "email": "anna@gmail.com",
+      "source": "site_form"
+    }
+  },
+  {
+    "original": "Позвоните директору Петру по номеру 8-916-777-88-99 или напишите на petr_boss@holding.ru (источник: выставка)",
+    "lead": {
+      "fullName": "Пётр",
+      "phone": "+79167778899",
+      "email": "petr_boss@holding.ru",
+      "source": "выставка"
+    }
+  },
+  {
+    "original": "invalid-data-here-no-phone",
+    "lead": {
+      "fullName": null,
+      "phone": null,
+      "email": null,
+      "source": null
+    }
+  },
+  {
+    "original": "Клиентка Мария (olga_not_maria@ya.ru), моб. +7 999 555-44-33, пришла из Telegram-канала",
+    "lead": {
+      "fullName": "Мария",
+      "phone": "+79995554433",
+      "email": "olga_not_maria@ya.ru",
+      "source": "Telegram-канал"
+    }
+  },
+  {
+    "original": "Имя: Алексей, email: alexey@example.com, источник: сайт",
+    "lead": {
+      "fullName": "Алексей",
+      "phone": null,
+      "email": "alexey@example.com",
+      "source": "сайт"
+    }
+  },
+  {
+    "original": "Имя: Без контактов, источник: выставка",
+    "lead": {
+      "fullName": "Без контактов",
+      "phone": null,
+      "email": null,
+      "source": "выставка"
+    }
+  }
+]

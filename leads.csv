@@ -1,0 +1,6 @@
+name,phone,email,source
+  иван иванов ,+7 (999) 123-45-67,IVAN@Mail.ru,webinar
+АННА,89991112233,anna@gmail.com,site_form
+Сергей,invalid-phone,sergey@test,old_crm
+Ольга,+7 999 555-44-33,olga@yandex.ru,chat
+иван иванов,79991234567,ivan@mail.ru,manual_input
