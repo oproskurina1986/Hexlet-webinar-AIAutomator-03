@@ -54,7 +54,17 @@ async function main() {
   const outputName = `${demo ? 'demo' : 'live'}-${exercise ? 'practice' : 'leads'}.csv`;
   const outputPath = path.join(__dirname, 'output', outputName);
   saveTable(table, outputPath);
-  console.table(table);
+    console.log('\n--- ИТОГОВЫЙ ОТЧЁТ ПО ЛИДАМ ---');
+    for (const lead of table) {
+      console.log(`\nЛид №${lead.row}`);
+      console.log(`Имя: ${lead.fullName ?? 'Не указано'}`);
+      console.log(`Телефон: ${lead.phone ?? 'Не указан'}`);
+      console.log(`Email: ${lead.email ?? 'Не указан'}`);
+      console.log(`Источник: ${lead.source ?? 'Не указан'}`);
+      console.log(`Статус: ${lead.status}`);
+      console.log(`Причина: ${lead.reason}`);
+      console.log('--------------------------------');
+    }
   console.log(`Таблица сохранена: ${outputPath}`);
   if (table.some(row => row.status === 'error')) process.exitCode = 1;
 }
