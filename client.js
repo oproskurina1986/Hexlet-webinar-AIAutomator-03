@@ -30,6 +30,17 @@ function chooseNextAction(status) {
 
   return 'Повторить обработку';
 }
+function chooseContactChannel(lead) {
+  if (lead.phone !== null) {
+    return 'звонок';
+  }
+
+  if (lead.email !== null) {
+    return 'письмо';
+  }
+
+  return 'ручной поиск';
+}
 function printReport(table) {
   let ready = 0;
   let review = 0;
@@ -78,13 +89,14 @@ async function main() {
         source: lead.source,
         status: decision.status,
         reason: decision.reason,
-        nextAction: chooseNextAction(decision.status)
+        nextAction: chooseNextAction(decision.status),
+        contactChannel: chooseContactChannel(lead)
       };
       table.push(row);
     } catch (error) {
       // Ошибка сервиса не означает, что контакт плохой. Запись не теряем.
       table.push({ row: i + 1, original: rawRecord, fullName: null,
-        phone: null, email: null, source: null, status: 'error', reason: error.message, nextAction: chooseNextAction('error') });
+        phone: null, email: null, source: null, status: 'error', reason: error.message, nextAction: chooseNextAction('error'), contactChannel: 'не определён' });
     }
   }
 
@@ -101,6 +113,7 @@ async function main() {
       console.log(`Статус: ${lead.status}`);
       console.log(`Причина: ${lead.reason}`);
       console.log(`Следующее действие: ${lead.nextAction}`);
+      console.log(`Канал связи: ${lead.contactChannel}`);
       console.log('--------------------------------');
     }
   console.log(`Таблица сохранена: ${outputPath}`);
