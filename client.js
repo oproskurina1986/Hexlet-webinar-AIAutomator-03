@@ -19,7 +19,38 @@ function decideLead(lead) {
 
   return { status: 'review', reason: 'Нет телефона и email: нужна проверка' };
 }
+function chooseNextAction(status) {
+  if (status === 'ready') {
+    return 'Связаться';
+  }
 
+  if (status === 'review') {
+    return 'Проверить вручную';
+  }
+
+  return 'Повторить обработку';
+}
+function printReport(table) {
+  let ready = 0;
+  let review = 0;
+  let error = 0;
+
+  for (const lead of table) {
+    if (lead.status === 'ready') {
+      ready++;
+    } else if (lead.status === 'review') {
+      review++;
+    } else if (lead.status === 'error') {
+      error++;
+    }
+  }
+
+  console.log('\n--- ОТЧЁТ ДЛЯ РУКОВОДИТЕЛЯ ---');
+  console.log(`Всего заявок: ${table.length}`);
+  console.log(`ready: ${ready}`);
+  console.log(`review: ${review}`);
+  console.log(`error: ${error}`);
+}
 async function main() {
   const demo = process.argv.includes('--demo');
   const exercise = process.argv.includes('--exercise');
@@ -46,13 +77,14 @@ async function main() {
         email: lead.email,
         source: lead.source,
         status: decision.status,
-        reason: decision.reason
+        reason: decision.reason,
+        nextAction: chooseNextAction(decision.status)
       };
       table.push(row);
     } catch (error) {
       // Ошибка сервиса не означает, что контакт плохой. Запись не теряем.
       table.push({ row: i + 1, original: rawRecord, fullName: null,
-        phone: null, email: null, source: null, status: 'error', reason: error.message });
+        phone: null, email: null, source: null, status: 'error', reason: error.message, nextAction: chooseNextAction('error') });
     }
   }
 
@@ -68,9 +100,11 @@ async function main() {
       console.log(`Источник: ${lead.source ?? 'Не указан'}`);
       console.log(`Статус: ${lead.status}`);
       console.log(`Причина: ${lead.reason}`);
+      console.log(`Следующее действие: ${lead.nextAction}`);
       console.log('--------------------------------');
     }
   console.log(`Таблица сохранена: ${outputPath}`);
+  printReport(table);
   if (table.some(row => row.status === 'error')) process.exitCode = 1;
 }
 

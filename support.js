@@ -116,7 +116,7 @@ function csvCell(value) {
 }
 
 function saveTable(rows, outputPath) {
-  const columns = ['row', 'original', 'fullName', 'phone', 'email', 'source', 'status', 'reason'];
+  const columns = ['row', 'original', 'fullName', 'phone', 'email', 'source', 'status', 'reason', 'nextAction'];
   // CREATE: после добавления nextAction в client.js добавьте его имя и здесь.
   const lines = [columns.join(',')];
   for (const row of rows) lines.push(columns.map(column => csvCell(row[column])).join(','));
