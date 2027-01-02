@@ -12,7 +12,12 @@ function decideLead(lead) {
   if (lead.phone !== null) {
     return { status: 'ready', reason: 'Есть телефон для звонка' };
   }
-  return { status: 'review', reason: 'Нет телефона: нужна проверка' };
+
+  if (lead.email !== null) {
+    return { status: 'ready', reason: 'Есть email для письма' };
+  }
+
+  return { status: 'review', reason: 'Нет телефона и email: нужна проверка' };
 }
 
 async function main() {
